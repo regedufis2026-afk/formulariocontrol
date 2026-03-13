@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Integral EDF - GNA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="/icons8-gimnasio-96.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+
+    <section id="login-section">
+        <div class="login-card">
+            <div class="login-logo"><i class="fas fa-shield-alt"></i></div>
+            <h2>SISTEMA EDF</h2>
+            <div class="input-box"><i class="fas fa-user"></i><input type="text" id="user" placeholder="Usuario (DNI)"></div>
+            <div class="input-box"><i class="fas fa-key"></i><input type="password" id="pass" placeholder="Clave"></div>
+            <button class="btn-login" id="btnLogin">INGRESAR</button>
+        </div>
+    </section>
+
+    <section id="dashboard-section" style="display:none;">
+        <div class="header-top">
+            <img src="/logo.jpeg" alt="Logo" style="width:80px; height:80px; border-radius:50%; border:3px solid #1b5e20;">
+            <h1>REGISTRO NACIONAL - EDUCACIÓN FÍSICA</h1>
+        </div>
+        
+        <div class="stats-container">
+            <h3 class="titulo">Cantidad de profesores por jerarquías</h3>
+            <div class="stats-grid" id="statsGrid"></div>
+        </div>
+
+        <div class="search-container">
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="liveSearch" placeholder="Buscar por Nombre, DNI o Unidad...">
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="table-wrapper">
+                <table id="mainTable">
+                    <thead>
+                        <tr>
+                            <th>Jerarquía</th><th>Nombre</th><th>DNI</th><th>C.E.</th><th>Fec. Nac.</th><th>Lugar Nac.</th><th>Estado Civil</th><th>Unidad</th><th>Tel. Part.</th><th>Tel. Alt.</th><th>Calle</th><th>Nro</th><th>Dpto</th><th>Localidad</th><th>Dpto.</th><th>Provincia</th><th>Email P.</th><th>Email I.</th><th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="main-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="fab-container">
+            <div class="fab-list" id="fab-list">
+                <button class="fab-item item-logout" id="btnLogout" title="Salir"><i class="fas fa-sign-out-alt"></i></button>
+                <button class="fab-item item-excel" id="btnExcel" title="Exportar Excel"><i class="fas fa-file-excel"></i></button>
+                <button class="fab-item item-stats" id="btnStatsProvincias" title="Estadísticas" style="background:#0288d1;">
+                    <i class="fas fa-chart-pie"></i>
+                </button>
+                
+            </div>
+            <div class="fab-main" id="fabToggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </section>
+
+    <div id="fichaModal" class="modal">
+        <div class="modal-content">
+            <div id="ficha-imprimible">
+                <h2 style="text-align:center; color:#1b5e20; margin-bottom: 15px;">FICHA INDIVIDUAL</h2>
+                <div id="ficha-cuerpo"></div>
+            </div>
+            <div class="btn-modal-group">
+                <button class="btn-save" id="btnDescargarFichaPDF">PDF</button>
+                <button class="btn-save" id="btnCompartirFichaWS" style="background:#25d366;">WhatsApp</button>
+                <button class="btn-cancel" id="btnCerrarModal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="statsProvinciaModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <h2 style="text-align:center; color:#1b5e20; margin-bottom:20px;">DISTRIBUCIÓN POR PROVINCIA</h2>
+            
+            <div class="bar-chart-wrapper">
+                <div id="bar-chart-svg" class="chart-container"></div>
+                <div id="chart-legend" class="chart-legend"></div>
+            </div>
+
+            <div class="btn-modal-group">
+                <button class="btn-save btn-pdf" id="btnExportStatsPDF"><i class="fas fa-file-pdf"></i> PDF</button>
+                <button class="btn-cancel" id="btnCerrarStatsProv">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
